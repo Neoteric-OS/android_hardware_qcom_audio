@@ -48,4 +48,10 @@ include $(BUILD_HEADER_LIBRARY)
 #test app compilation
 include $(LOCAL_PATH)/test/Android.mk
 
+include $(CLEAR_VARS)
+LOCAL_MODULE := libqahw_headers
+LOCAL_EXPORT_C_INCLUDE_DIRS   := $(LOCAL_PATH)/inc/
+LOCAL_VENDOR_MODULE := true
+include $(BUILD_HEADER_LIBRARY)
+
 endif

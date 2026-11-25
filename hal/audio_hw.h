@@ -34,9 +34,9 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
 
- *  Changes from Qualcomm Innovation Center are provided under the following license:
-
- * Copyright (c) 2022-2024 Qualcomm Innovation Center, Inc. All rights reserved.
+ * Changes from Qualcomm Technologies, Inc. are provided under the following license:
+ * Copyright (c) Qualcomm Technologies, Inc. and/or its subsidiaries.
+ * SPDX-License-Identifier: BSD-3-Clause-Clear
 
  * Redistribution and use in source and binary forms, with or without
  * modification, are permitted (subject to the limitations in the
@@ -80,6 +80,7 @@
 #include <hardware/audio.h>
 #include <tinyalsa/asoundlib.h>
 #include <tinycompress/tinycompress.h>
+#include <errno.h>
 
 #include <audio_route/audio_route.h>
 #ifndef LINUX_ENABLED
@@ -335,7 +336,7 @@ enum {
     AUDIO_USECASE_MAX
 };
 
-const char * const use_case_table[AUDIO_USECASE_MAX];
+extern const char * const use_case_table[AUDIO_USECASE_MAX];
 
 #define ARRAY_SIZE(a) (sizeof(a) / sizeof((a)[0]))
 
@@ -410,6 +411,7 @@ typedef enum render_mode {
  */
 #define MAX_CAR_AUDIO_STREAMS    32
 enum {
+    CAR_AUDIO_STREAM_INVALID            = -1,
     CAR_AUDIO_STREAM_MEDIA              = 0x1,
     CAR_AUDIO_STREAM_SYS_NOTIFICATION   = 0x2,
     CAR_AUDIO_STREAM_NAV_GUIDANCE       = 0x4,
@@ -421,6 +423,9 @@ enum {
     CAR_AUDIO_STREAM_REAR_SEAT          = 0x10000,
     CAR_AUDIO_STREAM_IN_REAR_SEAT       = 0x20000,
 };
+
+/* this Macro will be used when  */
+#define AUDIO_HW_A2DP_OFFLOAD_IS_NOT_SUPPORTED -EINVAL
 
 struct stream_app_type_cfg {
     int sample_rate;
@@ -852,6 +857,8 @@ struct audio_device {
     int ext_stream;
 
     amplifier_device_t *amp;
+    pthread_mutex_t active_inputs_list_lock;
+    pthread_mutex_t active_outputs_list_lock;
 };
 
 struct audio_patch_record {
