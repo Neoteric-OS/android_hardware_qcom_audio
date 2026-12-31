@@ -21,7 +21,7 @@ SPDX-License-Identifier: BSD-3-Clause-Clear
     <library name = "audioeffecthal" libraryName="libaudioeffecthal.qti.so"
             method="registerService" mandatory="true"/>
     <library name = "sthal" libraryName="libsoundtriggerhal.qti.so"
-            method="createISoundTriggerFactory" mandatory="true" />
+            method="createISoundTriggerFactory" mandatory="false" />
     <library name="btaudio_sw" libraryName="android.hardware.bluetooth.audio_sw.so"
             method="registerIModuleBluetoothSWQti" mandatory="false" />
 </libraries>

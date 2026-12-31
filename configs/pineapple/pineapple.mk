@@ -1,4 +1,4 @@
-AUDIO_HAL_DIR := hardware/qcom-caf/sm8750/audio/primary-hal
+AUDIO_HAL_DIR := hardware/qcom-caf/sm8650/audio/primary-hal
 
 # Audio product definitions
 include $(AUDIO_HAL_DIR)/configs/pineapple/audio-modules.mk
